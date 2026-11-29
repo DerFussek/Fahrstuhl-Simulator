@@ -12,13 +12,13 @@
   studienrichtung: [Automation],
   autor: [Til Dussel],
   ort: [Mannheim],
-  abgabedatum: [20.11.2026],           // TODO: Abgabetermin bei der ABB erfragen; steht bei Sperrvermerk und Erklaerung
-  bearbeitungszeitraum: [3 Wochen],   // TODO
-  matrikelnummer: [Matrikelnummer],    // TODO
-  kurs: [TEIT26A],                        // TODO
-  abteilung: none,                     // TODO: Abteilung bei der ABB, z. B. [Abteilungskürzel]
-  firma: [ABB AG, Mannheim],                 // TODO: genaue Firmierung und Standort
-  betreuer-firma: [Joachim A. Müller],  // TODO
+  abgabedatum: [04.12.2026],           // eine Woche nach Ende der Praxisphase (Til, 24.11.)
+  bearbeitungszeitraum: [05.10.2026 -- 27.11.2026],   // Praxisphase; Bericht geschrieben 16.11.--04.12.
+  matrikelnummer: [2519231],
+  kurs: [TEIT26A],
+  abteilung: [Service-Region Mannheim, Energy Industries],  // Til, 24.11.
+  firma: [ABB AG, Mannheim],                 // laut Til 24.11.: ABB AG, ABB Campus Mannheim
+  betreuer-firma: [Joachim A. Müller],
   gutachter-hochschule: none,          // Uebung der ABB: kein Gutachter der DHBW
 
   // Reihenfolge im PDF wie im Muster: Sperrvermerk, Erklaerung, Taetigkeiten,
@@ -37,6 +37,10 @@
 )
 
 // Hauptteil: Richtwert 10-15 Seiten reiner Text
+// Abbildungen und Tabellen gleiten an Seitenanfang/-ende, damit keine
+// Lücken vor großen Abbildungen entstehen (Kürzung 25.11.2026).
+#set figure(placement: auto)
+
 #include "kapitel/01-einleitung.typ"
 #include "kapitel/02-praxisphase.typ"
 #include "kapitel/03-grundlagen.typ"
@@ -54,6 +58,4 @@
 
 #show: anhang
 #include "anhang/a-st-code.typ"
-#include "anhang/b-cpp-prototyp.typ"
-#include "anhang/c-testprotokolle.typ"
 #include "anhang/d-skizzen.typ"

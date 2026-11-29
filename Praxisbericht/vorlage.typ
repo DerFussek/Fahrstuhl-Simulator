@@ -36,6 +36,10 @@
   }
 }
 
+// Fehlende Angabe im Fliesstext (Datum, Name, Messwert). Bleibt auch mit
+// zeige-entwurf: false gelb sichtbar, damit vor der Abgabe nichts uebersehen wird.
+#let offen(body) = highlight(fill: rgb("#fff3a0"))[\[TODO: #body\]]
+
 // Quellcode aus einer Datei als Abbildung.
 // Pfad relativ zu dieser Datei; Dateien ausserhalb von Praxisbericht/
 // brauchen beim Kompilieren --root . im Repo-Wurzelordner (siehe README).
@@ -333,9 +337,11 @@ pagebreak()
   counter(page).update(1)
   counter(heading).update(0)
 
-  // Jedes Hauptkapitel beginnt auf einer neuen Seite
+  // Kapitel 1-8 laufen ohne Seitenumbruch weiter (seit 24.11.2026 auf Tils
+  // Wunsch, weniger Weissraum). Verzeichnisse ohne Nummer (Literatur,
+  // KI-Anmerkung) und Anhaenge beginnen weiter auf einer neuen Seite.
   show heading.where(level: 1): it => {
-    pagebreak(weak: true)
+    if it.numbering == "1.1." { v(30pt, weak: true) } else { pagebreak(weak: true) }
     it
   }
 

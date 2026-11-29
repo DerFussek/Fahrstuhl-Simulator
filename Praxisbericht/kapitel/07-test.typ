@@ -1,44 +1,34 @@
-#import "../vorlage.typ": todo
+#import "../vorlage.typ": todo, offen
 
-// Richtwert: ca. 1,5 Seiten. Ausfuehrliche Protokolle mit Screenshots in Anhang C.
+// Richtwert: ca. 1,8 Seiten (gekuerzt 25.11.2026).
 = Test und Ergebnisse <kap:test>
 
 == Test des Prototyps <kap:test-prototyp>
-Der Prototyp wurde mit Testfällen getestet, die die Zielliste vor und nach dem fertigen Sortiereingang eines neuen Rufs ausgeben.
-Dabei decken die Tests Listen ohne, mit einem und mit zwei Richtungswechseln ab. Anschließend wurde `AddTargetToList` mit einem KI-Werkzeug (#link(<kap:ki>)[KI-Anmerkung]) deutlich gründlicher geprüft: Mit 241 Szenarien für alle Gondelpositionen, den 20 Testfällen der Gruppe und mittels fünf Zufallsläufen die je 100.000 zufällige Listen aufgebaut und getestet haben. Dabei hat das Werkzeug geprüft, ob Rufe verloren gehen, die Liste mehr als zehn Einträge erhält oder die Gondel einen Ruf in Fahrtrichtung, der noch erreichbar ist, nicht mitnimmt.
-Dabei deckten die Tests drei Fehler auf. Einmal wurde die Fahrrichtung aus der Richtung des ersten Rufs statt aus der Gondelposition und dem ersten Ziel abgeleitet, nicht mehr erreichbare Rufe wurden deshalb teilweise nur angehängt statt einsortiert zu werden und eine volle Liste wurde erst gar nicht abgefragt. Nach der Korrektur dieser Fehler hat der Algorithmus alle Testfälle der Gruppe bestanden.
+Getestet wurde in zwei Stufen: zuerst der Algorithmus der Zielliste als C++-Prototyp, nach der Übertragung die gesamte Steuerung in der Simulation. Der Prototyp wurde mit Testfällen geprüft, die die Zielliste vor und nach dem Einsortieren eines Rufs ausgeben und Listen ohne, mit einem und mit zwei Richtungswechseln abdecken; ein interaktives Testprogramm erlaubte zusätzlich Eingaben von Hand (@anh:st). Anschließend wurde `AddTargetToList` mit einem KI-Werkzeug (#link(<kap:ki>)[KI-Anmerkung]) umfassender geprüft: mit 241 Szenarien für alle Gondelpositionen, den 20 Testfällen der Gruppe und fünf Zufallsläufen mit je 100.000 zufälligen Listen. Geprüft wurde, ob Rufe verloren gehen, die Liste mehr als zehn Einträge erhält oder ein erreichbarer Ruf in Fahrtrichtung nicht mitgenommen wird.
 
-#todo[
-  Ggf. ergänzen: interaktives Testprogramm (@anh:cpp) und gegenseitiges Testen der
-  Untergruppen (Ablauf siehe @kap:vorgehen, hier nur das Ergebnis).
-]
+Die Tests deckten drei Fehler auf: Die Fahrtrichtung wurde aus dem ersten Ruf statt aus Gondelposition und erstem Ziel abgeleitet, nicht mehr erreichbare Rufe wurden deshalb teilweise nur angehängt, und eine volle Liste wurde nicht abgefragt. Nach der Korrektur bestand der Algorithmus alle Testfälle, und die Zufallsläufe ergaben keine Abweichung mehr. Im Vergleich der Untergruppen (@kap:vorgehen) setzte sich der C++-Prototyp durch: Die Python-Lösung der zweiten Untergruppe funktionierte am Ende nicht, und die dritte hatte ihre Regeln nur von einem KI-Werkzeug durchspielen lassen, aber keinen übertragbaren Code geschrieben.
 
-== Test in der Simulation
-#todo[
-  Soft Controller und Visualisierung „Fahrstuhl Schacht“. Die Spalte Ergebnis in
-  @tab:testfaelle beim Testen füllen.
-]
+== Test in der Simulation <kap:test-simulation>
+Nach der Integration wurde die Steuerung auf dem Soft Controller über das Grafikbild (@kap:visualisierung) getestet. Ein formales Testprotokoll führte die Gruppe nicht; stattdessen wurden die Fälle aus @tab:testfaelle durchgespielt, die je eine Anforderung prüfen, und jedes Gruppenmitglied probierte die Steuerung frei aus. Am Projektende verhielt sich die Steuerung in allen Fällen wie erwartet. Das entspricht im Kleinen einer virtuellen Inbetriebnahme, bei der Fehler früher und günstiger behoben werden als an der realen Anlage @kuebler2024[Abschn. 12.1].
 
 #figure(
   table(
-    columns: (auto, 1fr, auto, 1fr, auto),
-    align: (center, left, center, left, center),
-    table.header([*Nr.*], [*Testfall*], [*Prüft*], [*Erwartet*], [*Ergebnis*]),
-    [T1], [Kabine in Stock 2 aufwärts, Innenrufe in 4, 1, 3], [A3], [Reihenfolge 3, 4, 1], [],
-    [T2], [Gleicher Ruf zweimal], [A4], [Liste unverändert], [],
-    [T3], [11 verschiedene Rufe], [A4], [11. Ruf wird ignoriert], [],
-    [T4], [Ruf im aktuellen Stock in Fahrtrichtung], [A5], [Tür öffnet, kein neues Ziel], [],
-    [T5], [Ruf im aktuellen Stock in Gegenrichtung], [A5], [Ruf wird einsortiert], [],
-    [T6], [Ziel wählen, während die Tür offen ist], [A6], [Gondel fährt erst nach Tür zu], [],
-    [T7], [Lichtschranke beim Schließen unterbrechen], [A7], [Tür öffnet wieder], [],
-    [T8], [Tür offen, keine Bedienung], [A8], [Tür schließt nach 5~s], [],
+    columns: (auto, 1fr, auto, 1fr),
+    align: (center, left, center, left),
+    table.header([*Nr.*], [*Testfall*], [*Prüft*], [*Erwartetes Verhalten*]),
+    [T1], [Kabine in Stock 2 aufwärts, Innenrufe in 4, 1, 3], [A3], [Reihenfolge 3, 4, 1],
+    [T2], [Gleicher Ruf zweimal], [A4], [Liste unverändert],
+    [T3], [11 verschiedene Rufe], [A4], [11. Ruf wird ignoriert],
+    [T4], [Ruf im aktuellen Stock in Fahrtrichtung], [A5], [Tür öffnet, kein neues Ziel],
+    [T5], [Ruf im aktuellen Stock in Gegenrichtung], [A5], [Ruf wird einsortiert],
+    [T6], [Ziel wählen, während die Tür offen ist], [A6], [Gondel fährt erst nach Tür zu],
+    [T7], [Lichtschranke beim Schließen unterbrechen], [A7], [Tür öffnet wieder],
+    [T8], [Tür offen, keine Bedienung], [A8], [Tür schließt nach 5~s],
   ),
-  caption: [Testfälle und Ergebnisse],
+  caption: [Geprüfte Fälle in der Simulation],
 ) <tab:testfaelle>
 
 == Bewertung der Ergebnisse <kap:bewertung>
-#todo[
-  Die Details zur Erfüllung der Anforderungen stehen nur hier; 8.1 fasst sie in einem
-  Satz zusammen.
-  Welche Anforderungen aus @tab:anforderungen erfüllt sind und welche nicht.
-]
+Am Ende der drei Wochen lief die Steuerung vollständig in der Simulation und erfüllt die Anforderungen A1 bis A9 aus @tab:anforderungen. Kurz vor Projektende aufgefallene Fehler, eine fehlerhafte Tür-auf-Logik, ein Halt zwischen zwei Stockwerken und vertauschte Leuchten, wurden noch behoben.
+
+Am gründlichsten abgesichert ist der Algorithmus der Zielliste (A3 bis A5). Da die Übertragung die Logik nicht verändert hat (@kap:uebertragung), gelten die Ergebnisse des Prototyps auch für Control Builder M, wo die Umsetzung nur stichprobenartig geprüft wurde. Weil es kein formales Protokoll gibt und sich Tests von Hand nicht exakt wiederholen lassen @kuebler2024[Abschn. 12.4], sind die Ergebnisse der Simulation weniger belastbar. Die sicherheitsrelevanten Anforderungen A6 bis A8 sind nur in der Simulation nachgewiesen; an einer realen Anlage übernimmt die Abschaltung ohnehin der Sicherheitskreis in der Hardware (@kap:sammelsteuerung).

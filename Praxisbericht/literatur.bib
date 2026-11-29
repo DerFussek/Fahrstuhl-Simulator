@@ -9,7 +9,9 @@
 %   "61131-3" sonst zu "61131–3" (Gedankenstrich) und edition wird nicht gedruckt.
 %
 % Quellen recherchiert am 18.11.2026, Details und Seitenzahlen in der Vault-Notiz
-% "Fahrstuhl-Simulator Quellen". Normen in der DIN-Fassung, keine Seminarunterlagen.
+% "Fahrstuhl-Simulator Quellen". Normen in der DIN-Fassung.
+% Seminarunterlagen der ABB University (intern, nicht oeffentlich, Nutzung fuer den
+% Bericht erlaubt) seit 24.11.2026; Seitenangaben wie im Dokument gedruckt (Kapitel-Seite).
 % TODO vor der Abgabe: pruefen, ob die DIN-Fassung von EN IEC 61131-3:2025 erschienen
 % ist (dann din-en-61131-3 auf diese Ausgabe umstellen).
 
@@ -30,7 +32,6 @@
   address   = {Wiesbaden},
   year      = {2015},
   isbn      = {978-3-8348-2597-1},
-  doi       = {10.1007/978-3-8348-2598-8},
 }
 
 @book{john2009,
@@ -70,6 +71,74 @@
   urldate   = {2026-11-18},
 }
 
+% --- Automatisierungstechnik allgemein ---
+
+@techreport{meudt2017,
+  author      = {Meudt, Tobias and Pohl, Malte and Metternich, Joachim},
+  title       = {Die Automatisierungspyramide -- Ein Literaturüberblick},
+  institution = {Technische Universität Darmstadt},
+  address     = {Darmstadt},
+  year        = {2017},
+  doi         = {10.26083/tuprints-00006298},
+}
+
+@manual{abb-cbm-hilfe-arrays,
+  title     = {Control Builder M -- Online-Hilfe: Arrays, CreateArray, GetArray, PutArray, InsertArray},
+  publisher = {ABB},
+  year      = {2026},
+  note      = {Abgerufen in Control Builder M am 25.11.2026},
+}
+
+% --- Seminarunterlagen ABB University (intern, nicht oeffentlich zugaenglich) ---
+
+@manual{abb-t315c-04,
+  title     = {T315C-04: Project Framework, Rev. L, Stand 02/2026 -- System 800xA Training},
+  publisher = {ABB University, interne Schulungsunterlage, nicht öffentlich zugänglich},
+  year      = {2026},
+}
+
+@manual{abb-t315c-05,
+  title     = {T315C-05: AC 800M Hardware, Rev. L, Stand 02/2026 -- System 800xA Training},
+  publisher = {ABB University, interne Schulungsunterlage, nicht öffentlich zugänglich},
+  year      = {2026},
+}
+
+@manual{abb-t315c-06,
+  title     = {T315C-06: Libraries, Rev. L, Stand 02/2026 -- System 800xA Training},
+  publisher = {ABB University, interne Schulungsunterlage, nicht öffentlich zugänglich},
+  year      = {2026},
+}
+
+@manual{abb-t315c-07,
+  title     = {T315C-07: Variables and Data Types, Rev. L, Stand 02/2026 -- System 800xA Training},
+  publisher = {ABB University, interne Schulungsunterlage, nicht öffentlich zugänglich},
+  year      = {2026},
+}
+
+@manual{abb-t315c-10,
+  title     = {T315C-10: Task Assignment and Memory, Rev. L, Stand 02/2026 -- System 800xA Training},
+  publisher = {ABB University, interne Schulungsunterlage, nicht öffentlich zugänglich},
+  year      = {2026},
+}
+
+@manual{abb-t315c-12,
+  title     = {T315C-12: Diagrams, Rev. L, Stand 02/2026 -- System 800xA Training},
+  publisher = {ABB University, interne Schulungsunterlage, nicht öffentlich zugänglich},
+  year      = {2026},
+}
+
+@manual{abb-t32x-02,
+  title     = {T32x-02: System Architecture, Rev. K2, Stand 03/2026 -- System 800xA Training},
+  publisher = {ABB University, interne Schulungsunterlage, nicht öffentlich zugänglich},
+  year      = {2026},
+}
+
+@manual{abb-t32x-09,
+  title     = {T32x-09: Graphic Displays, Rev. K2, Stand 03/2026 -- System 800xA Training},
+  publisher = {ABB University, interne Schulungsunterlage, nicht öffentlich zugänglich},
+  year      = {2026},
+}
+
 % --- Aufzuege ---
 
 @manual{amev-aufzug-2022,
@@ -93,4 +162,59 @@
   publisher = {DIN Deutsches Institut für Normung},
   year      = {2022},
   doi       = {10.31030/3318578},
+}
+
+% --- Springer Link (Zugang über DHBW Mannheim, gelesen 25.11.2026) ---
+
+@incollection{babel2024,
+  author    = {Babel, Wolfgang},
+  title     = {Die Automatisierungspyramide von 1985 -- Grundlegende Struktur in IoT und Industrie 4.0},
+  booktitle = {Systemintegration in Industrie 4.0 und IoT},
+  publisher = {Springer Vieweg},
+  address   = {Wiesbaden},
+  year      = {2024},
+  doi       = {10.1007/978-3-658-42987-4_6},
+}
+
+@incollection{heinrich2020,
+  author    = {Heinrich, Berthold and Linke, Petra and Glöckler, Michael},
+  title     = {Grundlagen zur Automatisierung},
+  booktitle = {Grundlagen Automatisierung},
+  publisher = {Springer Vieweg},
+  address   = {Wiesbaden},
+  year      = {2020},
+  doi       = {10.1007/978-3-658-27323-1_1},
+}
+
+@incollection{unger2025steuerung,
+  author    = {Unger, Dieter},
+  title     = {Elektrische Steuerung und Steuerungsarten},
+  booktitle = {Aufzüge und Fahrtreppen: Ein Anwenderhandbuch},
+  publisher = {Springer Vieweg},
+  address   = {Berlin, Heidelberg},
+  year      = {2025},
+  pages     = {117--132},
+  doi       = {10.1007/978-3-662-71243-6_7},
+}
+
+@incollection{unger2025tueren,
+  author    = {Unger, Dieter},
+  title     = {Türen},
+  booktitle = {Aufzüge und Fahrtreppen: Ein Anwenderhandbuch},
+  publisher = {Springer Vieweg},
+  address   = {Berlin, Heidelberg},
+  year      = {2025},
+  pages     = {145--164},
+  doi       = {10.1007/978-3-662-71243-6_9},
+}
+
+@incollection{kuebler2024,
+  author    = {Kübler, Karl and Krebser, Gerhard and Verl, Alexander},
+  title     = {Testautomatisierung am Digitalen Zwilling},
+  editor    = {Verl, Alexander and Röck, Sascha and Scheifele, Christian},
+  booktitle = {Echtzeitsimulation in der Produktionsautomatisierung},
+  publisher = {Springer Vieweg},
+  address   = {Berlin, Heidelberg},
+  year      = {2024},
+  doi       = {10.1007/978-3-662-66217-5_12},
 }

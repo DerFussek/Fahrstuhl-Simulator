@@ -1,29 +1,17 @@
-#import "../vorlage.typ": todo
+#import "../vorlage.typ": todo, offen
 
-// Richtwert: ca. 1,5 Seiten. Wunsch des Betreuers: den ganzen Verlauf der
-// Praxisphase zeigen, nicht nur das Fahrstuhlprojekt. Quelle: Tils
-// Taetigkeitsuebersicht ab 05.10.2026.
+// Richtwert: ca. 1,2 Seiten (gekuerzt 25.11.2026). Wunsch des Betreuers: den
+// ganzen Verlauf der Praxisphase zeigen. Zeitraeume in tab:taetigkeiten.
 = Einstieg in die Praxisphase <kap:praxisphase>
 
-Die Praxisphase begann am 05.10.2026 in der Service-Abteilung der ABB AG in Mannheim. Bevor das Fahrstuhlprojekt am 26.10.2026 startete, standen die Einarbeitung, Schulungen und eine erste kleinere Aufgabe im Vordergrund. Daneben fanden während der gesamten Praxisphase Veranstaltungen statt, die über die eigene Abteilung hinausgingen. Einen Überblick mit den Zeiträumen gibt @tab:taetigkeiten.
+Die Praxisphase begann am 05.10.2026 in der Service-Abteilung der ABB AG in Mannheim. Bis zum Start des Fahrstuhlprojekts am 26.10.2026 standen Einarbeitung, Schulungen und eine erste kleinere Aufgabe im Vordergrund; einen Überblick mit Zeiträumen gibt @tab:taetigkeiten.
 
-== Einarbeitung in die Service-Abteilung
-In den ersten beiden Wochen arbeiteten sich die Studierenden überwiegend im Selbststudium in die Service-Abteilung ein. In Vorträgen stellten Mitarbeitende die Abteilung, ihre organisatorischen Abläufe und die Projektabwicklung vor. Hinzu kamen die ABB-internen Systeme für Dokumentation, Zeiterfassung und Reisemanagement sowie verschiedene Engineering-Werkzeuge. Einen großen Teil der ersten Tage nahm das Einrichten des Arbeitsplatzes ein, etwa der Zugang zum Druckernetzwerk und zu Adobe Sign für elektronische Unterschriften.
+== Einarbeitung und Lagerliste
+In den ersten beiden Wochen arbeiteten sich die Studierenden überwiegend im Selbststudium ein. In Vorträgen stellten Mitarbeitende die Abteilung, ihre Abläufe und die Projektabwicklung vor, hinzu kamen die ABB-internen Systeme für Dokumentation, Zeiterfassung und Reisemanagement. Einen großen Teil der ersten Tage nahm das Einrichten des Arbeitsplatzes ein, etwa der Zugang zum Druckernetzwerk und zu Adobe Sign. Parallel wurden die verpflichtenden Schulungen zu Cybersecurity und Informationssicherheit sowie Sicherheitsunterweisungen für Arbeitsbereiche und Prüffeld absolviert; im Prüffeld programmierten die Studierenden außerdem EPROMs.
 
-Parallel wurden die verpflichtenden Schulungen absolviert: Schulungen zu Cybersecurity und Informationssicherheit sowie mehrere Sicherheitsunterweisungen für die Arbeitsbereiche und das Prüffeld. Im Prüffeld programmierten die Studierenden außerdem EPROMs.
+Vom 14.10. bis 16.10.2026 überarbeiteten die Studierenden für eine Mitarbeiterin die Lagerliste des Prüffelds, in dem Anlagen für Kunden aufgebaut und geprüft werden. Sie gingen jedes Fach der Lagerschränke durch, glichen den Bestand mit der Liste ab, sortierten die Teile neu und fotografierten sie, damit in der Liste sofort erkennbar ist, wie ein Teil aussieht.
 
-== Lagerliste
-#todo[
-  Aufgabe einer Mitarbeiterin vom 14.10. bis 16.10.2026, direkt vor dem Seminar:
-  eine Lagerliste erstellen. 3--5 Sätze: Für wen und
-  wofür, was in der Liste stand, womit sie erstellt wurde (z. B. Excel), wie lange
-  es dauerte und was daraus wurde.
-]
+== Seminar und Veranstaltungen
+Vom 19.10. bis 23.10.2026 gab das Einführungsseminar Prozessleittechnik der ABB University in Heidelberg einen Überblick über die Technik der Abteilung: Grundlagen der Automatisierungs- und Leittechnik, das Prozessleitsystem System~800xA und Control Builder M. Darauf bauen @kap:grundlagen und das Fahrstuhlprojekt auf.
 
-== Seminar Prozessleittechnik
-Einen ersten Überblick über die Technik, mit der die Abteilung arbeitet, gab vom 19.10. bis 23.10.2026 das Einführungsseminar Prozessleittechnik der ABB University in Heidelberg. Es behandelte die Grundlagen der Automatisierungs- und Leittechnik, das Prozessleitsystem System 800xA mit Projektframeworks und Engineering Workplace sowie Control Builder M. Auf diesem Seminar bauen die Grundlagen in @kap:grundlagen und die Arbeit im Fahrstuhlprojekt auf.
-
-== Veranstaltungen während der Praxisphase
-Während der gesamten Praxisphase nahmen die Studierenden an Veranstaltungen teil, die über die eigene Abteilung hinausgingen. Dazu gehörten der Cyberday am ABB Campus, Fachvorträge zu Elektrotechnik, Exportprojekten und Business IT sowie Townhall-Veranstaltungen, Mitarbeitendeninformationen und Bereichsbesprechungen zur Unternehmensstrategie. Bei einem Projekttag im ABB-Forschungszentrum am 04.11.2026 wurden in einem Hackathon-ähnlichen Format Fragestellungen aus der Prozessindustrie mit Methoden der Datenanalyse bearbeitet. Hinzu kamen Module des AZB zum wissenschaftlichen Arbeiten.
-
-#todo[AZB ggf. ausschreiben und ins Abkürzungsverzeichnis.]
+Während der gesamten Praxisphase nahmen die Studierenden an Veranstaltungen über die eigene Abteilung hinaus teil, etwa am Cyberday am ABB Campus, an Fachvorträgen zu Elektrotechnik, Exportprojekten und Business IT sowie an Townhall-Veranstaltungen. Bei einem Projekttag im ABB-Forschungszentrum am 04.11.2026 wurden in einem Hackathon-ähnlichen Format Fragestellungen der Prozessindustrie mit Methoden der Datenanalyse bearbeitet. Hinzu kamen Module des ABB Ausbildungszentrums Berlin (AZB) zum wissenschaftlichen Arbeiten.

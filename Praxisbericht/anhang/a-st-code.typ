@@ -1,23 +1,18 @@
 #import "../vorlage.typ": code-abbildung
 
-// Der Code wird direkt aus ControlBuilder/ eingelesen und bleibt damit
-// automatisch aktuell. Braucht beim Kompilieren --root . im Repo-Wurzelordner.
-= Structured-Text-Code <anh:st>
+// Ausschnitte direkt aus ControlBuilder/ eingelesen (bleiben damit aktuell).
+// Braucht beim Kompilieren --root . im Repo-Wurzelordner.
+// Nur Stellen, auf die der Text verweist; der vollstaendige Code liegt im Repository.
+// TODO nach dem Umbau des Repos: konkrete Pfade der Code-Ordner ergaenzen.
+= Ausschnitte aus dem Structured-Text-Code <anh:st>
+
+Dieser Anhang enthält nur die Teile des Codes, auf die der Text verweist. Der vollständige Code aller Bausteine sowie der C++-Prototyp mit seinem Testprogramm liegen im Git-Repository des Projekts: #link("https://github.com/DerFussek/Fahrstuhl-Simulator")[github.com/DerFussek/Fahrstuhl-Simulator].
 
 == Datentyp Target
-#code-abbildung("../ControlBuilder/DT_FahrstuhlLib/Target.st", [Datentyp Target, eigene Darstellung])
+#code-abbildung("../ControlBuilder/DT_FahrstuhlLib/Target.st", [Datentyp Target (@kap:zielliste), eigene Darstellung])
 
-== Function Blocks
-#code-abbildung("../ControlBuilder/DT_FahrstuhlLib/FunctionBlockTypes/AddTargetToList.st", [Function Block AddTargetToList, eigene Darstellung])
-#code-abbildung("../ControlBuilder/DT_FahrstuhlLib/FunctionBlockTypes/InsertBetweenLimits.st", [Function Block InsertBetweenLimits, eigene Darstellung])
-#code-abbildung("../ControlBuilder/DT_FahrstuhlLib/FunctionBlockTypes/SortBetweenLimits.st", [Function Block SortBetweenLimits, eigene Darstellung])
-#code-abbildung("../ControlBuilder/DT_FahrstuhlLib/FunctionBlockTypes/TD_RemoveAtIndex.st", [Function Block TD_RemoveAtIndex, eigene Darstellung])
+== Rufe abfragen in TD_Gondel
+#code-abbildung("../ControlBuilder/DT_FahrstuhlLib/ControlModuleTypes/TD_Gondel.st", [Abfrage der Innentaster und Aufruf von AddTargetToList im Control Module TD_Gondel (@kap:bausteine), eigene Darstellung], zeilen: (150, 180))
 
-== Control Modules
-#code-abbildung("../ControlBuilder/DT_FahrstuhlLib/ControlModuleTypes/TD_Gondel.st", [Control Module TD_Gondel, eigene Darstellung])
-#code-abbildung("../ControlBuilder/DT_FahrstuhlLib/ControlModuleTypes/TD_MotorController.st", [Control Module TD_MotorController, eigene Darstellung])
-#code-abbildung("../ControlBuilder/DT_FahrstuhlLib/ControlModuleTypes/DT_Door.st", [Control Module DT_Door, eigene Darstellung])
-#code-abbildung("../ControlBuilder/DT_FahrstuhlLib/ControlModuleTypes/TD_Door_Pos.st", [Control Module TD_Door_Pos, eigene Darstellung])
-#code-abbildung("../ControlBuilder/DT_FahrstuhlLib/ControlModuleTypes/TD_Shaftdoor_Pos.st", [Control Module TD_Shaftdoor_Pos, eigene Darstellung])
-#code-abbildung("../ControlBuilder/DT_FahrstuhlLib/ControlModuleTypes/TD_LedSteuerung.st", [Control Module TD_LedSteuerung, eigene Darstellung])
-#code-abbildung("../ControlBuilder/DT_FahrstuhlLib/ControlModuleTypes/TD_ResetTaster.st", [Control Module TD_ResetTaster, eigene Darstellung])
+== Function Block AddTargetToList
+#code-abbildung("../ControlBuilder/DT_FahrstuhlLib/FunctionBlockTypes/AddTargetToList.st", [Einsortieren eines Rufs im Function Block AddTargetToList (@kap:zielliste), ohne Kopfkommentar, eigene Darstellung], zeilen: (36, 210))

@@ -1,17 +1,35 @@
-#import "../vorlage.typ": todo
-
+// Skizzen und Diagramme aus der Entwurfsphase (Fotos ohne Personen).
 = Skizzen aus der Entwurfsphase <anh:skizzen>
 
-#todo[
-  Ausgewählte Whiteboard-Fotos und Skizzen: Aufbau der Anlage, Regeln der
-  Rufabarbeitung, Ablaufdiagramme, verworfene Varianten (@kap:varianten).
-  Nur Bilder ohne erkennbare Personen verwenden. Bilder in den Ordner bilder/
-  legen und mit `#figure(image("../bilder/skizze1.jpg", width: 80%), caption: [..., eigene Darstellung])`
-  einbinden.
+Die folgenden Abbildungen stammen aus der Anforderungs- und Entwurfsphase.
 
-  Die drei Flussdiagramme (Hauptablauf „Taster einlesen … Halt an dieser
-  Etage?“, Halt-Entscheidung an Etage e, Richtungswahl bei Tür zu) gehören zum
-  Ansatz „Rufspeicher ohne Zielliste“, auf den 5.3 verweist. Sie liegen als
-  `image.png`, `image (1).png` und `image (2).png` in `Downloads\Kontext`
-  (dunkler Hintergrund, für den Druck ggf. hell neu zeichnen).
-]
+#figure(
+  grid(columns: 2, gutter: 6pt,
+    image("../bilder/skizze-schacht.jpg"),
+    image("../bilder/skizze-antrieb.jpg"),
+  ),
+  caption: [Skizzen der Anlage zu Projektbeginn: Schacht mit Bedienelementen (links), Antrieb und Sensorik (rechts), Quelle: eigene Aufnahme],
+) <abb:aufzug>
+
+#figure(
+  image("../bilder/fluss-hauptablauf.png", width: 55%),
+  caption: [Hauptablauf des verworfenen Ansatzes „Rufspeicher ohne Zielliste“, eigene Darstellung],
+) <abb:fluss-haupt>
+
+#figure(
+  grid(columns: 2, gutter: 8pt,
+    image("../bilder/fluss-halt-etage.png"),
+    image("../bilder/fluss-richtungswahl.png"),
+  ),
+  caption: [Halt-Entscheidung an einer Etage (links) und Richtungswahl bei geschlossener Tür (rechts) im Ansatz „Rufspeicher ohne Zielliste“, eigene Darstellung],
+) <abb:fluss-halt>
+
+#figure(
+  image("../bilder/skizze-drei-listen.jpg", width: 80%),
+  caption: [Whiteboard-Skizze: Aufteilung neuer Rufe in drei Listen, Vorläufer der Zielliste mit drei Abschnitten (@kap:zielliste), Quelle: eigene Aufnahme],
+) <abb:skizze-listen>
+
+#figure(
+  image("../bilder/skizze-schnittstellen.jpg", width: 80%),
+  caption: [Whiteboard-Skizze: Schnittstellen von Rufbaustein und Gondelmotor, Quelle: eigene Aufnahme],
+) <abb:skizze-schnittstellen>
