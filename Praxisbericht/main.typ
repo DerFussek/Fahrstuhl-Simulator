@@ -37,9 +37,9 @@
 )
 
 // Hauptteil: Richtwert 10-15 Seiten reiner Text
-// Abbildungen und Tabellen gleiten an Seitenanfang/-ende, damit keine
-// Lücken vor großen Abbildungen entstehen (Kürzung 25.11.2026).
-#set figure(placement: auto)
+// Abbildungen stehen im Quelltext direkt hinter dem Absatz, der sie behandelt,
+// und gleiten nicht (Til, 29.11.2026: gleitende Bilder landeten vor der
+// Kapitelueberschrift bzw. zwischen fremden Absaetzen).
 
 #include "kapitel/01-einleitung.typ"
 #include "kapitel/02-praxisphase.typ"
