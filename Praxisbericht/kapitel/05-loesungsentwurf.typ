@@ -13,7 +13,7 @@ Die Steuerung besteht aus neun Bausteinen für Ruf- und Zielverwaltung, Motor- u
   caption: [Systemaufbau der Aufzugssteuerung, eigene Darstellung, mit KI-Unterstützung umgesetzt],
 ) <abb:systemaufbau>
 
-@abb:ablauf zeigt den Ablauf einer Fahrt. Rufbearbeitung sowie Fahrt- und Türablauf arbeiten parallel, sodass neue Rufe auch während einer Fahrt das Fahrtziel ändern können. Sobald die Liste ein Ziel enthält, ist `HatZiel` gesetzt; eine offene Tür schließt nach fünf Sekunden oder direkt mit dem Tür-zu-Taster (A8), Lichtschranke und Tür-auf-Taster sind dabei Priorisiert (A7). Erst bei geschlossenen Türen fährt die Gondel (A6). Am Ziel setzt `TD_MotorController` das Signal `Done`und `DT_Door` öffnet Kabinen- und Schachttür; `TD_Gondel` löscht das Ziel.
+@abb:ablauf zeigt den Ablauf einer Fahrt. Rufbearbeitung sowie Fahrt- und Türablauf arbeiten parallel, sodass neue Rufe auch während einer Fahrt das Fahrtziel ändern können. Sobald die Liste ein Ziel enthält, ist `HatZiel` gesetzt; eine offene Tür schließt nach fünf Sekunden oder direkt mit dem Tür-zu-Taster (A8), Lichtschranke und Tür-auf-Taster sind dabei priorisiert (A7). Erst bei geschlossenen Türen fährt die Gondel (A6). Am Ziel setzt `TD_MotorController` das Signal `Done` und `DT_Door` öffnet Kabinen- und Schachttür; `TD_Gondel` löscht das Ziel.
 
 #figure(
   image("../bilder/ablauf-gesamt.svg", width: 90%),
@@ -54,7 +54,7 @@ Der Function Block `AddTargetToList` erhält die Zielliste, den neuen Ruf aus St
   caption: [Einsortieren eines Rufs mit `AddTargetToList`, eigene Darstellung, mit KI-Unterstützung umgesetzt],
 ) <abb:addtarget>
 
-Die Liste besteht aus bis zu drei Abschnitten, die die Gondel nacheinander abfährt (rechte Seite von @abb:addtarget). Grundlage ist dabei die Startrichtung. Diese ist aufwärts, wenn die Gondel unter dem ersten Ziel steht, abwärts, wenn sie darüber steht. Ansonsten ist die Startrichtung gleich der Richtung des ersten Ziels. Abschnitt 1 enthält die noch erreichbaren Ziele in Startrichtung, Abschnitt 2 die Ziele in Gegenrichtung und Abschnitt 3 die Ziele in Startrichtung, an denen die Gondel schon vorbei gefahren ist. Die Grenzen speichern die Marker `rWechsel1` und `rWechsel2`, die bei jedem Ruf neu bestimmt werden.
+Die Liste besteht aus bis zu drei Abschnitten, die die Gondel nacheinander abfährt (rechte Seite von @abb:addtarget). Grundlage ist dabei die Startrichtung. Diese ist aufwärts, wenn die Gondel unter dem ersten Ziel steht, abwärts, wenn sie darüber steht. Ansonsten ist die Startrichtung gleich der Richtung des ersten Ziels. Abschnitt 1 enthält die noch erreichbaren Ziele in Startrichtung, Abschnitt 2 die Ziele in Gegenrichtung und Abschnitt 3 die Ziele in Startrichtung, an denen die Gondel schon vorbeigefahren ist. Die Grenzen speichern die Marker `rWechsel1` und `rWechsel2`, die bei jedem Ruf neu bestimmt werden.
 
 Ein Ruf in Gegenrichtung kommt in Abschnitt 2, ein erreichbarer Ruf in Startrichtung in Abschnitt 1, ein nicht mehr erreichbarer in Abschnitt 3. `InsertBetweenLimits` fügt ihn ans Ende des Abschnitts ein, `SortBetweenLimits` sortiert den Abschnitt danach in seiner Fahrtrichtung. @tab:zielliste-beispiel zeigt den Aufbau der Liste aus @abb:addtarget bei einer Gondel in Stock 3.
 

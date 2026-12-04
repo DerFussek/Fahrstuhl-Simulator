@@ -8,5 +8,5 @@ Die in diesem Bericht beschriebenen Tätigkeiten fanden in der ersten Praxisphas
 
 Der Bericht gibt einen kurzen Überblick über den Einstieg in die Praxisphase und beschreibt anschließend ausführlich das Hauptprojekt: die Entwicklung einer Aufzugssteuerung in Structured Text mit ABB Control Builder M, die in einer Gruppe von sechs Personen entstand und in einer Simulation getestet wurde.
 
-Mein Dank gilt Herrn Boldt für die offene Aufgabenstellung, sowie den Kolleginnen und Kollegen der Service-Abteilung für die freundliche Aufnahme und die Einführung in ihre Arbeit. Ebenso danke ich meinen Mitstudierenden aus der Projektgruppe für die gute Zusammenarbeit.
+Mein Dank gilt Herrn Boldt für die offene Aufgabenstellung sowie den Kolleginnen und Kollegen der Service-Abteilung für die freundliche Aufnahme und die Einführung in ihre Arbeit. Ebenso danke ich meinen Mitstudierenden aus der Projektgruppe für die gute Zusammenarbeit.
 

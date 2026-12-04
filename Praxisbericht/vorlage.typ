@@ -301,9 +301,15 @@
   pagebreak(weak: true)
   vorspann-titel[Inhaltsverzeichnis]
   {
+    // Einheitlich (Til, 04.12.2026): jede Zeile mit Punktlinie, nichts fett,
+    // gleicher Zeilenabstand, Unterkapitel eingerueckt, Nummer direkt vor dem Titel.
     set par(leading: 0.65em)
-    show outline.entry.where(level: 1): set block(above: 1.1em)
-    outline(title: none, indent: auto)
+    show outline.entry: set block(above: 0.8em)
+    show outline.entry: it => link(
+      it.element.location(),
+      it.indented(it.prefix(), it.inner(), gap: 0.6em),
+    )
+    outline(title: none, indent: 1.5em)
   }
 
 pagebreak()

@@ -7,7 +7,7 @@
 
 == Ebenen der Automatisierung <kap:pyramide>
 
-Die Aufgaben in einem automatisierten Betrieb werden üblicherweise in Ebenen gegliedert, die zusammen die Automatisierungspyramide bilden (@abb:pyramide) @meudt2017. Auf der Feldebene erfassen und beeinflussen Sensoren und Aktoren den Prozess, zum Beispiel Taster, Endschalter oder Motoren. Auf der Steuerungsebene werten Controller diese Signale aus und steuern und regeln verschiedene Abläufe. Auf der Prozessleitebene überwacht und bedient das Personal die Anlage über Bedienbilder, Meldungen und Verlaufskurven. Darüber koordinieren die Betriebsleitebene mit einem System zur Produktionssteuerung und die Unternehmensebene mit einem System für Geschäftsprozesse die Fertigung sowie betriebswirtschaftliche Abläufe @babel2024[Abschn. 6.2]. Nach unten nimmt das Datenmenge ab, während die Anforderungen an kurze Reaktionszeiten steigen @heinrich2020[Abschn. 1.2].
+Die Aufgaben in einem automatisierten Betrieb werden üblicherweise in Ebenen gegliedert, die zusammen die Automatisierungspyramide bilden (@abb:pyramide) @meudt2017. Auf der Feldebene erfassen und beeinflussen Sensoren und Aktoren den Prozess, zum Beispiel Taster, Endschalter oder Motoren. Auf der Steuerungsebene werten Controller diese Signale aus und steuern und regeln verschiedene Abläufe. Auf der Prozessleitebene überwacht und bedient das Personal die Anlage über Bedienbilder, Meldungen und Verlaufskurven. Darüber koordinieren die Betriebsleitebene mit einem System zur Produktionssteuerung und die Unternehmensebene mit einem System für Geschäftsprozesse die Fertigung sowie betriebswirtschaftliche Abläufe @babel2024[Abschn. 6.2]. Nach unten nimmt die Datenmenge ab, während die Anforderungen an kurze Reaktionszeiten steigen @heinrich2020[Abschn. 1.2].
 
 #figure(
   image("../bilder/kap3-automatisierungspyramide.svg", width: 90%),
@@ -34,7 +34,7 @@ Der AC~800M ist der Controller von System~800xA und arbeitet auf der Steuerungse
   caption: [Aufbau eines AC~800M mit Kommunikationsmodulen, CPU und E/A-Modulen S800, Quelle: @abb-t315c-05[S. 5-4]],
 ) <abb:ac800m>
 
-Der Controller bearbeitet seine Programme in Tasks mit jeweils festgelegtem Zeitintervall und eigener Priorität; standardmäßig stehen Fast, Normal und Slow mit 50, 250 und 1000~ms zur Verfügung @abb-t315c-10[S. 10-6--10-7] @abb-ac800m-configuration. Bei jedem Durchlauf liest der Controller zuerst alle Eingangszustände in den Speicher ein, berechnet anschließend den Programmcode und gibt die Ergebnisse an die Ausgänge aus. Dieser Ablauf wiederholt sich entsprechend dem zugewiesenem Task-Intervall @abb-t315c-10[S. 10-3] (@abb:sps-zyklus, oben). Ein kurzes Eingangssignal, etwa ein Tastendruck, wird daher nur in wenigen Durchläufen erkannt und muss im Programm gespeichert werden, um länger verwendbar zu bleiben (@abb:sps-zyklus, unten)
+Der Controller bearbeitet seine Programme in Tasks mit jeweils festgelegtem Zeitintervall und eigener Priorität; standardmäßig stehen Fast, Normal und Slow mit 50, 250 und 1000~ms zur Verfügung @abb-t315c-10[S. 10-6--10-7] @abb-ac800m-configuration. Bei jedem Durchlauf liest der Controller zuerst alle Eingangszustände in den Speicher ein, berechnet anschließend den Programmcode und gibt die Ergebnisse an die Ausgänge aus. Dieser Ablauf wiederholt sich entsprechend dem zugewiesenen Task-Intervall @abb-t315c-10[S. 10-3] (@abb:sps-zyklus, oben). Ein kurzes Eingangssignal, etwa ein Tastendruck, wird daher nur in wenigen Durchläufen erkannt und muss im Programm gespeichert werden, um länger verwendbar zu bleiben (@abb:sps-zyklus, unten).
 
 #figure(
   image("../bilder/kap3-sps-zyklus.svg", width: 85%),
@@ -46,7 +46,7 @@ Programmiert wird der AC~800M mit Control Builder M in den Sprachen der Norm DIN
 Ein Projekt in Control Builder M gliedert sich in Bibliotheken mit wiederverwendbaren Vorlagen, Applications, in denen daraus einzelne Elemente erzeugt und verknüpft werden, sowie Controller, deren Tasks diese Applications ausführen @abb-t315c-04[S. 4-2, 4-10--4-14] @abb-t315c-06[S. 8-4] @abb-ccb-getting-started. Datenlisten werden nicht wie in C++ über einen direkten Index Liste[i] angesprochen, sondern als ArrayObject verwaltet, das mit CreateArray erzeugt und über Systemfunktionen wie GetArray, PutArray und InsertArray ausgelesen sowie geändert wird @abb-cbm-hilfe-arrays.
 
 == Sammelsteuerung von Aufzügen <kap:sammelsteuerung>
-Die Steuerung eines Aufzugs erfasst die Rufe an den Haltestellen und im Fahrkorb und legt fest, in welcher Reihenfolge diese gesammelt abgearbeitet werden. Die Betriebsarten unterscheiden sich vor allem in den Bedienelemente an den Haltestellen (@tab:steuerungsarten).
+Die Steuerung eines Aufzugs erfasst die Rufe an den Haltestellen und im Fahrkorb und legt fest, in welcher Reihenfolge diese gesammelt abgearbeitet werden. Die Betriebsarten unterscheiden sich vor allem in den Bedienelementen an den Haltestellen (@tab:steuerungsarten).
 
 #figure(
   table(
@@ -64,5 +64,3 @@ Die Steuerung eines Aufzugs erfasst die Rufe an den Haltestellen und im Fahrkorb
 Das Projekt setzt die Richtungs-Sammelsteuerung für einen einzelnen Aufzug um. Dabei gilt das Richtungsprinzip: Der Aufzug arbeitet zuerst alle Rufe in der aktuellen Fahrtrichtung ab, fährt diese bis zum letzten Ziel vollständig ab und kehrt erst danach seine Richtung um; Rufe in Gegenrichtung werden währenddessen noch nicht bedient @amev-aufzug-2022[S. 45--47] @unger2025steuerung[Abschn. 7.3].
 
 Für die Sicherheit ist die Tür entscheidend. Der Verriegelungskontakt jeder Schachttür gehört zum Sicherheitskreis und trennt beim Öffnen den Antriebsstrom direkt über die Schaltung, also nicht per Software im Steuerungsprogramm @unger2025steuerung[Abschn. 7.1] @unger2025tueren[Abschn. 9.3]. Eine Lichtschranke oder Sensorleiste muss eine schließende Tür wieder öffnen, sobald etwas den Türbereich blockiert @din-en-81-20 @unger2025tueren[Abschn. 9.11]. Offenhaltezeiten bis zum Schließen der Tür liegen bei etwa drei bis sechs Sekunden @amev-aufzug-2022[S. 77].
-
-#todo[Ab hier weitermachen.]

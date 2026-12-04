@@ -13,7 +13,7 @@ Der erste gemeinsame Versuch, den Sortieralgorithmus für die Zielliste direkt i
 == Prototyp und Übertragung nach Structured Text <kap:uebertragung>
 Die Untergruppe des Verfassers entwickelte den Algorithmus in C++; dadurch ließ sich die Logik unabhängig von Control Builder M entwickeln und testen. Der Prototyp umfasst bereits die Funktionen SortBetweenLimits, InsertBetweenLimits und AddTargetToList der späteren Umsetzung und befindet sich im Repository des Projekts (@anh:st).
 
-Für die Übertragung wandelte die KI Claude (#link(<kap:ki>)[KI-Anmerkung]) den C++ Code in Structured Text um, wobei jede Funktion einem Function Block entspricht. Die erste Version griff noch mit `TargetList[i]` auf Listen zu, was Control Builder M nicht kennt; mit Screenshots der Dokumentation zu den Array-Funktionen entstand eine zweite Version. In der virtuellen Maschine fielen drei weitere Fehler auf: Indizes begannen wie in C++ bei 0 statt bei 1, der Zähler `TargetCount` wurde zwischen den Bausteinen nicht richtig weitergegeben, und `InsertArray` verlor bei voller Liste das letzte Element, weil ein `ArrayObject` anders als ein `std::vector` nicht mitwächst. 
+Für die Übertragung wandelte die KI Claude (#link(<kap:ki>)[KI-Anmerkung]) den C++-Code in Structured Text um, wobei jede Funktion einem Function Block entspricht. Die erste Version griff noch mit `TargetList[i]` auf Listen zu, was Control Builder M nicht kennt; mit Screenshots der Dokumentation zu den Array-Funktionen entstand eine zweite Version. In der virtuellen Maschine fielen drei weitere Fehler auf: Indizes begannen wie in C++ bei 0 statt bei 1, der Zähler `TargetCount` wurde zwischen den Bausteinen nicht richtig weitergegeben, und `InsertArray` verlor bei voller Liste das letzte Element, weil ein `ArrayObject` anders als ein `std::vector` nicht mitwächst. 
 
 == Bausteine in Control Builder M <kap:bausteine>
 Das Projekt umfasst die Bibliothek `DT_FahrstuhlLib` mit den verschiedenen Bausteinen, die Application `TD_Appl` sowie den Soft Controller `Controller_TD`, dessen Task `Normal` die Application ausführt. Die Function Blocks für die Zielliste werden in `TD_Gondel` aufgerufen, während alle weiteren Bausteine als Control Modules in den Diagrammen `DT_Gondel` und `DT_Door` angeordnet sind (@abb:systemaufbau). In jedem Zyklus schreibt `TD_Gondel` die Zustände der 16 Taster in drei ArrayObjects, erzeugt für jeden betätigten Taster ein `Target` und übergibt dieses an `AddTargetToList`; die Code-Stellen befinden sich in @anh:st.
@@ -33,5 +33,5 @@ Die Grafikbilder ersetzen die fehlende Anlage und dienen zugleich zur Bedienung 
 
 #figure(
   image("../bilder/grafikbild-fahrstuhl-schacht.png", width: 70%),
-  caption: [Grafikbild „Fahrstuhl Schacht“: Schacht mit Schachttüren (links), Außentaster (oben), eingebettete Kabinenansicht (unten), Quelle: Screenshot ABB Control Builder M, Version #offen[Versionsnummer]],
+  caption: [Grafikbild „Fahrstuhl Schacht“: Schacht mit Schachttüren (links), Außentaster (oben), eingebettete Kabinenansicht (unten), Quelle: Screenshot ABB Control Builder M],
 ) <abb:visualisierung>

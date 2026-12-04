@@ -3,7 +3,6 @@
 // Ausschnitte direkt aus ControlBuilder/ eingelesen (bleiben damit aktuell).
 // Braucht beim Kompilieren --root . im Repo-Wurzelordner.
 // Nur Stellen, auf die der Text verweist; der vollstaendige Code liegt im Repository.
-// TODO nach dem Umbau des Repos: konkrete Pfade der Code-Ordner ergaenzen.
 = Ausschnitte aus dem Structured-Text-Code <anh:st>
 
 Dieser Anhang enthält nur die Teile des Codes, auf die der Text verweist. Der vollständige Code aller Bausteine sowie der C++-Prototyp mit seinem Testprogramm liegen im Git-Repository des Projekts: #link("https://github.com/DerFussek/Fahrstuhl-Simulator")[github.com/DerFussek/Fahrstuhl-Simulator].

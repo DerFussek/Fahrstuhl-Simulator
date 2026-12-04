@@ -16,5 +16,3 @@
   ),
   caption: [Tätigkeiten in der Praxisphase],
 ) <tab:taetigkeiten>
-
-#todo[Daten nach Tils Angaben vom 19.11.: Lagerliste Mi–Fr vor dem Seminar, Projekttag Mittwoch der zweiten Projektwoche. Beschrieben werden die Tätigkeiten in @kap:praxisphase.]

@@ -12,5 +12,3 @@ sofern keine anders lautende Genehmigung des Dualen Partners vorliegt.
 // Befristung empfiehlt das Infoblatt (z. B. zwei Jahre). Datum mit der ABB abstimmen,
 // dann die Zeile einkommentieren:
 // Ende der Sperrfrist: TT.MM.JJJJ
-
-#todo[Wortlaut mit dem Mustersatz im QSK-Infoblatt Vertraulichkeit (S. 6) abgleichen und das Ende der Sperrfrist mit der ABB festlegen.]

@@ -1,0 +1,20 @@
+// Abkuerzungsverzeichnis wie im T1000-Musterbericht: zweispaltig,
+// Abkuerzung | Bedeutung, alphabetisch sortiert.
+#table(
+  columns: (3.5cm, 1fr),
+  stroke: none,
+  inset: (x: 0pt, y: 6pt),
+  [AZB], [Ausbildungszentrum Berlin],
+  [CBM], [Control Builder M (Engineering-Werkzeug von ABB)],
+  [CM], [Control Module],
+  [CPU], [Central Processing Unit (Prozessoreinheit)],
+  [DHBW], [Duale Hochschule Baden-Württemberg],
+  [E/A], [Ein- und Ausgänge],
+  [ERP], [Enterprise Resource Planning],
+  [FB], [Function Block (Funktionsbaustein)],
+  [IEC], [International Electrotechnical Commission],
+  [MES], [Manufacturing Execution System],
+  [PLS], [Prozessleitsystem],
+  [SCADA], [Supervisory Control and Data Acquisition],
+  [ST], [Structured Text (Sprache der IEC 61131-3)],
+)
