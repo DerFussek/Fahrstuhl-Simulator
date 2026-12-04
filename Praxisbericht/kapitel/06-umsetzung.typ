@@ -44,6 +44,6 @@ Ankunft und Öffnungsanforderung wertet der Baustein als steigende Flanke aus, d
 Die Grafikbilder ersetzen die fehlende Anlage und dienen zugleich zur Bedienung (@abb:visualisierung). Das Grafikbild „Fahrstuhl Schacht“ zeigt die Stockwerke mit Außentastern und enthält eingebettet ein Grafikbild der Kabine. Taster und Lichtschranke werden per Klick betätigt, Kabine, Türen und Leuchten folgen den Werten der Steuerung.
 
 #figure(
-  image("../bilder/grafikbild-fahrstuhl-schacht.png", width: 58%),
+  image("../bilder/grafikbild-fahrstuhl-schacht.png", width: 70%),
   caption: [Grafikbild „Fahrstuhl Schacht“: Schacht mit Schachttüren (links), Außentaster (oben), eingebettete Kabinenansicht (unten), Quelle: Screenshot ABB Control Builder M, Version #offen[Versionsnummer]],
 ) <abb:visualisierung>

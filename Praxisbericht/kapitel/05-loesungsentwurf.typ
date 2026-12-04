@@ -9,14 +9,14 @@
 Die Steuerung besteht aus neun Bausteinen für Ruf- und Zielverwaltung, Motor- und Türsteuerung sowie die Leuchten der Taster (@abb:systemaufbau). Der Kernbaustein `TD_Gondel` liest die sechs Innen- und zehn Außentaster aus und verwaltet die Zielliste, deren Einträge aus Stockwerk und Richtung bestehen; neue Ziele sortiert `AddTargetToList` ein, erreichte löscht `TD_RemoveAtIndex` (@kap:zielliste). Das erste Ziel geht als `ZielStock` an `TD_MotorController`, der die Gondelposition und beim Erreichen des Ziels das Signal `Done` zurückgibt. Die Türsteuerung `DT_Door` bewegt Kabinen- und Schachttüren und meldet mit `EnableGondel`, dass alle Türen geschlossen sind; erst die UND-Verknüpfung mit `HatZiel` gibt den Motor frei. `TD_LedSteuerung` beleuchtet die Taster der offenen Rufe.
 
 #figure(
-  image("../bilder/systemaufbau.svg", width: 80%),
+  image("../bilder/systemaufbau.svg", width: 100%),
   caption: [Systemaufbau der Aufzugssteuerung, eigene Darstellung, mit KI-Unterstützung umgesetzt],
 ) <abb:systemaufbau>
 
 @abb:ablauf zeigt den Ablauf einer Fahrt. Rufbearbeitung sowie Fahrt- und Türablauf arbeiten parallel, sodass neue Rufe auch während einer Fahrt das Fahrtziel ändern können. Sobald die Liste ein Ziel enthält, ist `HatZiel` gesetzt; eine offene Tür schließt nach fünf Sekunden oder sofort mit dem Tür-zu-Taster (A8), Lichtschranke und Tür-auf-Taster haben dabei Vorrang (A7). Erst bei geschlossenen Türen fährt die Gondel (A6). Am Ziel setzt `TD_MotorController` das Signal `Done`, `DT_Door` öffnet Kabinen- und Schachttür, und `TD_Gondel` löscht das Ziel.
 
 #figure(
-  image("../bilder/ablauf-gesamt.svg", width: 72%),
+  image("../bilder/ablauf-gesamt.svg", width: 90%),
   caption: [Ablauf vom Ruf bis zur Fahrt, eigene Darstellung, mit KI-Unterstützung umgesetzt],
 ) <abb:ablauf>
 
@@ -50,7 +50,7 @@ Die Rufverwaltung legt fest, in welcher Reihenfolge die Gondel die Rufe bedient,
 Der Function Block `AddTargetToList` erhält die Zielliste, den neuen Ruf aus Stockwerk und Richtung und die Gondelposition (linke Seite von @abb:addtarget). Ist die Liste voll oder gibt es den Ruf schon, wird er ignoriert (A4). Steht die Gondel im Stockwerk des Rufs und zeigt er in Fahrtrichtung, öffnet sich nur die Tür (A5); in eine leere Liste kommt der Ruf als erstes Ziel.
 
 #figure(
-  image("../bilder/add-target.svg", width: 75%),
+  image("../bilder/add-target.svg", width: 90%),
   caption: [Einsortieren eines Rufs mit `AddTargetToList`, eigene Darstellung, mit KI-Unterstützung umgesetzt],
 ) <abb:addtarget>
 

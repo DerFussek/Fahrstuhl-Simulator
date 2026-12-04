@@ -4,7 +4,7 @@
   columns: (3.5cm, 1fr),
   stroke: none,
   inset: (x: 0pt, y: 6pt),
-  [AZB], [ABB Ausbildungszentrum Berlin],
+  [AZB], [Ausbildungszentrum Berlin],
   [CBM], [Control Builder M (Engineering-Werkzeug von ABB)],
   [CM], [Control Module],
   [CPU], [Central Processing Unit (Prozessoreinheit)],

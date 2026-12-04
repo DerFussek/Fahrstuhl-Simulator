@@ -10,7 +10,7 @@
 Die Aufgaben in einem automatisierten Betrieb werden üblicherweise in Ebenen gegliedert, die zusammen die Automatisierungspyramide bilden (@abb:pyramide) @meudt2017. Auf der Feldebene erfassen und beeinflussen Sensoren und Aktoren den Prozess, zum Beispiel Taster, Endschalter oder Motoren. Auf der Steuerungsebene werten Controller diese Signale aus und steuern und regeln verschiedene Abläufe. Auf der Prozessleitebene überwacht und bedient das Personal die Anlage über Bedienbilder, Meldungen und Verlaufskurven. Darüber koordinieren die Betriebsleitebene mit einem System zur Produktionssteuerung und die Unternehmensebene mit einem System für Geschäftsprozesse die Fertigung sowie betriebswirtschaftliche Abläufe @babel2024[Abschn. 6.2]. Nach unten nimmt das Datenmenge ab, während die Anforderungen an kurze Reaktionszeiten steigen @heinrich2020[Abschn. 1.2].
 
 #figure(
-  image("../bilder/kap3-automatisierungspyramide.svg", width: 65%),
+  image("../bilder/kap3-automatisierungspyramide.svg", width: 90%),
   caption: [Automatisierungspyramide mit Einordnung des Fahrstuhlprojekts, eigene Darstellung nach @meudt2017 @babel2024, mit KI-Unterstützung umgesetzt],
 ) <abb:pyramide>
 
@@ -20,7 +20,7 @@ Das Fahrstuhlprojekt deckt die unteren drei Ebenen ab: Taster, Türen und Antrie
 Ein Prozessleitsystem (PLS) fasst Steuerungs- und Prozessleitebene zu einem System aus Leitrechnern, Netzwerken, Controllern und Feldkomponenten zusammen. Große, verteilte Systeme lassen Änderungen im laufenden Betrieb zu und erreichen durch Redundanz eine hohe Zuverlässigkeit; eingesetzt werden sie vor allem in der Prozessindustrie @heinrich2020[Abschn. 1.4].
 
 #figure(
-  image("../bilder/seminar-800xa-topologie.png", width: 70%),
+  image("../bilder/seminar-800xa-topologie.png", width: 85%),
   caption: [Aufbau eines Systems 800xA aus Servern, Bedienplätzen (Workplaces), Controllern und Feldgeräten, Quelle: @abb-t32x-02[S. 2-10]],
 ) <abb:topologie>
 
@@ -30,14 +30,14 @@ Das System~800xA ist ein Prozessleitsystem von ABB @abb-t32x-02[S. 2-3]. Sein Au
 Der AC~800M ist der Controller von System~800xA und arbeitet auf der Steuerungsebene, wo er die Steuerungslogik des Systems ausführt. Sein Aufbau (@abb:ac800m) ist modular auf einer Tragschiene angeordnet: Den Mittelpunkt bildet ein Prozessormodul der Reihe PM8xx. Daneben befinden sich Kommunikationsmodule für unterschiedliche Übertragungsprotokolle sowie Ein- und Ausgabemodule der Reihe S800, die Signale aus dem Prozess aufnehmen und ausgeben @abb-t315c-05[S. 5-4, 5-7--5-8] @abb-ac800m-hardware. Im Projekt wurde keine physische Hardware verwendet; stattdessen kam ein Soft Controller zum Einsatz, der den Controller auf dem PC simuliert @abb-t315c-05[S. 5-70] @abb-ccb-getting-started.
 
 #figure(
-  image("../bilder/seminar-ac800m-aufbau.png", width: 55%),
+  image("../bilder/seminar-ac800m-aufbau.png", width: 75%),
   caption: [Aufbau eines AC~800M mit Kommunikationsmodulen, CPU und E/A-Modulen S800, Quelle: @abb-t315c-05[S. 5-4]],
 ) <abb:ac800m>
 
 Der Controller bearbeitet seine Programme in Tasks mit jeweils festgelegtem Zeitintervall und eigener Priorität; standardmäßig stehen Fast, Normal und Slow mit 50, 250 und 1000~ms zur Verfügung @abb-t315c-10[S. 10-6--10-7] @abb-ac800m-configuration. Bei jedem Durchlauf liest der Controller zuerst alle Eingangszustände in den Speicher ein, berechnet anschließend den Programmcode und gibt die Ergebnisse an die Ausgänge aus. Dieser Ablauf wiederholt sich entsprechend dem zugewiesenem Task-Intervall @abb-t315c-10[S. 10-3] (@abb:sps-zyklus, oben). Ein kurzes Eingangssignal, etwa ein Tastendruck, wird daher nur in wenigen Durchläufen erkannt und muss im Programm gespeichert werden, um länger verwendbar zu bleiben (@abb:sps-zyklus, unten)
 
 #figure(
-  image("../bilder/kap3-sps-zyklus.svg", width: 75%),
+  image("../bilder/kap3-sps-zyklus.svg", width: 85%),
   caption: [Zyklische Ausführung einer Task im AC~800M, eigene Darstellung nach @abb-t315c-10[S. 10-3], mit KI-Unterstützung umgesetzt],
 ) <abb:sps-zyklus>
 
